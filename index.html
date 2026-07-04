@@ -958,14 +958,19 @@ function resetForm() {
   document.getElementById('btn-cancel').style.display = 'none';
 }
 
-function pedirDelete(id) { deleteId = id; document.getElementById('modal-del').classList.add('open'); }
+function pedirDelete(id) {
+  deleteId = id;
+  document.getElementById('modal-del').classList.add('open');
+}
 function closeModal() { document.getElementById('modal-del').classList.remove('open'); deleteId = null; }
 async function confirmDelete() {
   if (!deleteId) return;
   const btn = document.querySelector('#modal-del .btn[style]');
   if (btn) { btn.textContent = 'Removendo...'; btn.disabled = true; }
   try {
-    await apiPost({ acao: 'delete', id: deleteId });
+    // Envia o ID como número se for numérico (Google Sheets armazena como número)
+    const idToSend = (!isNaN(deleteId) && deleteId !== '') ? Number(deleteId) : deleteId;
+    await apiPost({ acao: 'delete', id: idToSend });
     showToast('Produto removido!');
     await loadProdutos(false);
     renderAdmin();
