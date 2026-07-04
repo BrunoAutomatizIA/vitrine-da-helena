@@ -851,11 +851,20 @@ function renderAdmin(search = '') {
         <span class="plat-badge ${pbClasses[p.plataforma]||'pb-outro'}">${platIcons[p.plataforma]||'🔗'} ${platNames[p.plataforma]||'Outro'}</span>
       </div>
       <div class="prod-actions">
-        <button class="btn btn-edit" onclick="editarProduto('${p.id}')">✏️ Editar</button>
-        <button class="btn btn-danger" onclick="pedirDelete('${p.id}')">🗑 Remover</button>
+        <button class="btn btn-edit" data-id="${p.id}" data-action="edit">✏️ Editar</button>
+        <button class="btn btn-danger" data-id="${p.id}" data-action="delete">🗑 Remover</button>
       </div>
     </div>`;
   }).join('');
+
+  // Event delegation — evita problemas com IDs especiais no onclick
+  document.getElementById('a-list').onclick = function(e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    if (btn.dataset.action === 'edit') editarProduto(id);
+    if (btn.dataset.action === 'delete') pedirDelete(id);
+  };
 }
 
 async function salvarProduto() {
@@ -931,16 +940,21 @@ function pedirDelete(id) { deleteId = id; document.getElementById('modal-del').c
 function closeModal() { document.getElementById('modal-del').classList.remove('open'); deleteId = null; }
 async function confirmDelete() {
   if (!deleteId) return;
+  const btn = document.querySelector('#modal-del .btn[style]');
+  if (btn) { btn.textContent = 'Removendo...'; btn.disabled = true; }
   try {
     await apiPost({ acao: 'delete', id: deleteId });
-    showToast('Produto removido');
+    showToast('Produto removido!');
     await loadProdutos(false);
     renderAdmin();
     renderVitrine();
   } catch(e) {
-    showToast('Erro: ' + e.message, 'error');
+    showToast('Erro ao remover: ' + e.message, 'error');
+    console.error('confirmDelete error:', e);
+  } finally {
+    if (btn) { btn.textContent = 'Remover'; btn.disabled = false; }
+    closeModal();
   }
-  closeModal();
 }
 
 function previewImg(url) {
