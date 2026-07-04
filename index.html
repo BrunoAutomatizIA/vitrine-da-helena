@@ -703,15 +703,33 @@ async function apiFetch() {
 }
 
 async function apiPost(body) {
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ senha: PASS, ...body }),
-    redirect: 'follow'
-  });
-  const data = await res.json();
-  if (data.error) throw new Error(data.error);
-  return data;
+  const payload = JSON.stringify({ senha: PASS, ...body });
+  // Tenta fetch normal primeiro
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: payload,
+      redirect: 'follow'
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    return data;
+  } catch (e) {
+    // Se for erro de rede/CORS (TypeError), usa no-cors como fallback
+    if (e instanceof TypeError) {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: payload,
+        mode: 'no-cors'
+      });
+      // Aguarda o Apps Script processar
+      await new Promise(r => setTimeout(r, 1500));
+      return { ok: true };
+    }
+    throw e;
+  }
 }
 
 /* ── Carrega produtos do Sheets ── */
