@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitrine da Thay</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & TOKENS ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* public */
+  --bg: #faf7f5;
+  --bg2: #f3eeea;
+  --surface: #ffffff;
+  --border: #e8e0da;
+  --accent: #c4888e;
+  --accent-light: #f2dfe1;
+  --text: #1a1210;
+  --muted: #8a7972;
+  /* admin */
+  --a-bg: #0f0f0f;
+  --a-surface: #1a1a1a;
+  --a-surface2: #242424;
+  --a-border: #2e2e2e;
+  --a-accent: #e8b4b8;
+  --a-accent-dark: #c4888e;
+  --a-text: #f0ece8;
+  --a-muted: #888;
+  --a-danger: #e05a5a;
+  --a-success: #6abf8a;
+  /* shared */
+  --radius: 12px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --shopee: #ff6300;
+  --ml: #c9900a;
+  --amazon: #e47911;
+  --ali: #e50000;
+}
+
+body { font-family: var(--font-body); min-height: 100vh; }
+
+/* ─── TAB SWITCHER ───────────────────────────────────────────── */
+#tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #1a0a0c;
+  border-bottom: 2px solid #2d1215;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+.tab-btn {
+  padding: 14px 24px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(240,236,232,.45);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+  letter-spacing: .02em;
+}
+.tab-btn:hover { color: rgba(240,236,232,.75); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-logo {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--accent);
+  margin-right: auto;
+  padding: 14px 0;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ══════════════════════════════════════════════════════════════
+   PUBLIC VITRINE
+══════════════════════════════════════════════════════════════ */
+#panel-vitrine { background: var(--bg); }
+
+.hero {
+  background:
+    linear-gradient(135deg, rgba(26,10,12,0.72) 0%, rgba(45,18,21,0.65) 50%, rgba(26,10,12,0.72) 100%),
+    url('wallpaper_site.png') center center / cover no-repeat;
+  padding: 56px 24px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(196,136,142,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(196,136,142,.15);
+  border: 1px solid rgba(196,136,142,.3);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6vw, 48px);
+  color: #f0ece8;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero p {
+  color: rgba(240,236,232,.6);
+  font-size: 15px;
+  max-width: 380px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+.platforms-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.plat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+}
+.plat-pill.shopee  { color: var(--shopee); border-color: rgba(255,99,0,.3);   background: rgba(255,99,0,.08); }
+.plat-pill.ml      { color: var(--ml);     border-color: rgba(201,144,10,.3); background: rgba(201,144,10,.08); }
+.plat-pill.amazon  { color: var(--amazon); border-color: rgba(228,121,17,.3); background: rgba(228,121,17,.08); }
+.plat-pill.ali     { color: var(--ali);    border-color: rgba(229,0,0,.3);    background: rgba(229,0,0,.08); }
+
+.v-nav {
+  background: rgba(250,247,245,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.v-nav::-webkit-scrollbar { display: none; }
+.v-nav-inner { display: inline-flex; gap: 4px; padding: 10px 0; }
+.v-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  transition: all .15s;
+  white-space: nowrap;
+}
+.v-nav-btn:hover { background: var(--bg2); color: var(--text); }
+.v-nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.v-main { max-width: 1100px; margin: 0 auto; padding: 36px 16px 80px; }
+
+.v-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.v-section-label h2 { font-family: var(--font-display); font-size: 22px; }
+.v-section-label span { font-size: 12px; color: var(--muted); }
+
+.destaques-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+@media (max-width: 420px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.09); }
+
+.card-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg2); display: block; }
+.card-img-placeholder {
+  width: 100%; aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--bg2), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+}
+.card-destaque .card-img,
+.card-destaque .card-img-placeholder { aspect-ratio: 4/3; }
+.card-img-wrap { position: relative; }
+.destaque-tag {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--accent); color: #fff;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  padding: 3px 9px; border-radius: 4px;
+}
+.card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-name {
+  font-size: 13px; font-weight: 500; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-destaque .card-name { font-size: 14px; -webkit-line-clamp: 3; }
+.card-prices { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card-price { font-size: 17px; font-weight: 700; color: var(--accent); }
+.card-destaque .card-price { font-size: 20px; }
+.card-price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+.card-discount { background: #e8f5e9; color: #2e7d32; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.card-footer {
+  margin-top: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.card-plat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.card-plat.shopee      { color: var(--shopee); }
+.card-plat.mercadolivre{ color: var(--ml); }
+.card-plat.amazon      { color: var(--amazon); }
+.card-plat.aliexpress  { color: var(--ali); }
+.card-plat.outro       { color: var(--muted); }
+.card-cta { font-size: 12px; font-weight: 600; color: var(--accent); }
+.v-empty {
+  text-align: center; padding: 80px 24px; color: var(--muted);
+  grid-column: 1 / -1;
+}
+.v-empty-icon { font-size: 56px; margin-bottom: 16px; }
+.v-empty h3 { font-family: var(--font-display); font-size: 22px; color: var(--text); margin-bottom: 8px; }
+
+.v-footer {
+  background: #1a0a0c; color: rgba(240,236,232,.5);
+  text-align: center; padding: 32px 24px; font-size: 13px;
+}
+.v-footer strong { color: var(--accent); font-family: var(--font-display); font-size: 15px; }
+
+#scroll-top {
+  position: fixed; bottom: 24px; right: 20px;
+  width: 44px; height: 44px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 50%; cursor: pointer;
+  font-size: 18px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(196,136,142,.4);
+  opacity: 0; transform: translateY(16px);
+  transition: all .3s; z-index: 200;
+}
+#scroll-top.visible { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════════════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════════════════════════ */
+#panel-admin { background: var(--a-bg); min-height: calc(100vh - 48px); }
+
+/* LOGIN */
+#login-screen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(100vh - 48px); padding: 24px;
+}
+.login-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 20px;
+  padding: 48px 40px;
+  width: 100%; max-width: 380px;
+  text-align: center;
+}
+.login-card h2 { font-family: var(--font-display); font-size: 26px; color: var(--a-accent); margin-bottom: 6px; }
+.login-card p  { color: var(--a-muted); font-size: 14px; margin-bottom: 32px; }
+
+#admin-screen { display: none; }
+
+.a-body {
+  max-width: 1100px; margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 800px) { .a-body { grid-template-columns: 1fr; } }
+
+/* FORM CARD */
+.form-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: sticky; top: 64px;
+  color: var(--a-text);
+}
+.form-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--a-border); }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--a-muted); text-transform: uppercase;
+  letter-spacing: .06em; margin-bottom: 7px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  background: var(--a-surface2);
+  border: 1px solid var(--a-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--a-text);
+  font-family: var(--font-body); font-size: 14px;
+  transition: border-color .2s; outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--a-accent); }
+.field textarea { resize: vertical; min-height: 72px; }
+.field select option { background: #1a1a1a; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.img-preview {
+  width: 100%; height: 150px;
+  border-radius: 8px; border: 1px dashed var(--a-border);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; margin-top: 10px; background: var(--a-surface2);
+}
+.img-preview img { width: 100%; height: 100%; object-fit: cover; }
+.img-preview span { color: var(--a-muted); font-size: 13px; }
+
+.plat-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; margin-top: 8px;
+}
+.pb-shopee      { background: #ff630013; color: #ff6300; border: 1px solid #ff630033; }
+.pb-mercadolivre{ background: #ffe60013; color: #c9900a; border: 1px solid #ffe60033; }
+.pb-amazon      { background: #ff990013; color: #e47911; border: 1px solid #ff990033; }
+.pb-aliexpress  { background: #e5000013; color: #e50000; border: 1px solid #e5000033; }
+.pb-outro       { background: #44444413; color: #aaa;    border: 1px solid #44444433; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 8px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all .2s; text-decoration: none; }
+.btn-primary { background: var(--a-accent); color: #1a0a0c; width: 100%; margin-top: 8px; }
+.btn-primary:hover { background: var(--a-accent-dark); }
+.btn-ghost { background: transparent; color: var(--a-muted); border: 1px solid var(--a-border); font-size: 13px; padding: 7px 14px; }
+.btn-ghost:hover { color: var(--a-text); border-color: var(--a-text); }
+.btn-ghost-full { width: 100%; margin-top: 10px; }
+.btn-danger { background: transparent; color: var(--a-danger); border: 1px solid transparent; font-size: 13px; padding: 6px 10px; }
+.btn-danger:hover { border-color: var(--a-danger); }
+.btn-edit   { background: transparent; color: var(--a-accent); border: 1px solid transparent; font-size: 13px; padding: 6px 10px; }
+.btn-edit:hover { border-color: var(--a-accent); }
+
+/* LIST CARD */
+.list-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.list-hdr {
+  padding: 20px 24px; border-bottom: 1px solid var(--a-border);
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--a-text);
+}
+.list-hdr h3 { font-size: 16px; font-weight: 600; }
+.count-badge {
+  background: var(--a-surface2); border: 1px solid var(--a-border);
+  border-radius: 20px; padding: 3px 12px; font-size: 12px; color: var(--a-muted);
+}
+.list-filters {
+  padding: 14px 24px; border-bottom: 1px solid var(--a-border);
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.filter-btn {
+  padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--a-border); background: transparent;
+  color: var(--a-muted); font-family: var(--font-body); transition: all .15s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--a-accent); color: #1a0a0c; border-color: var(--a-accent); }
+.a-search {
+  background: var(--a-surface2); border: 1px solid var(--a-border);
+  border-radius: 8px; padding: 6px 12px; color: var(--a-text);
+  font-family: var(--font-body); font-size: 13px; outline: none;
+  width: 160px; transition: border-color .2s; margin-left: auto;
+}
+.a-search:focus { border-color: var(--a-accent); }
+
+.prod-item {
+  display: grid; grid-template-columns: 68px 1fr auto;
+  gap: 14px; align-items: center;
+  padding: 14px 24px; border-bottom: 1px solid var(--a-border);
+  transition: background .15s; color: var(--a-text);
+}
+.prod-item:last-child { border-bottom: none; }
+.prod-item:hover { background: var(--a-surface2); }
+.prod-thumb {
+  width: 68px; height: 68px; border-radius: 8px;
+  object-fit: cover; background: var(--a-surface2); border: 1px solid var(--a-border); flex-shrink: 0;
+}
+.prod-thumb-ph {
+  width: 68px; height: 68px; border-radius: 8px;
+  background: var(--a-surface2); border: 1px dashed var(--a-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.prod-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; line-height: 1.4; }
+.prod-prices { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.prod-price { font-size: 15px; font-weight: 700; color: var(--a-accent); }
+.prod-price-old { font-size: 12px; color: var(--a-muted); text-decoration: line-through; }
+.prod-actions { display: flex; flex-direction: column; gap: 4px; }
+.a-empty { padding: 60px 24px; text-align: center; color: var(--a-muted); }
+.a-empty p { font-size: 14px; margin-top: 8px; }
+
+/* TOGGLE */
+.toggle-wrap { display: flex; align-items: center; gap: 10px; }
+.toggle { position: relative; width: 40px; height: 22px; cursor: pointer; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0;
+  background: var(--a-surface2); border: 1px solid var(--a-border);
+  border-radius: 11px; transition: .2s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute;
+  width: 16px; height: 16px; left: 2px; top: 2px;
+  background: var(--a-muted); border-radius: 50%; transition: .2s;
+}
+.toggle input:checked + .toggle-slider { background: var(--a-accent); border-color: var(--a-accent); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(18px); background: #1a0a0c; }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.7); z-index: 500;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--a-surface); border: 1px solid var(--a-border);
+  border-radius: 16px; padding: 32px; max-width: 360px; width: 90%; text-align: center;
+  color: var(--a-text);
+}
+.modal h3 { font-size: 18px; margin-bottom: 10px; }
+.modal p { color: var(--a-muted); font-size: 14px; margin-bottom: 24px; }
+.modal-actions { display: flex; gap: 12px; justify-content: center; }
+
+/* TOAST */
+#toast {
+  position: fixed; bottom: 24px; right: 24px;
+  padding: 14px 20px; border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  transform: translateY(80px); opacity: 0;
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  z-index: 9998; pointer-events: none;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.success { background: var(--a-success); color: #0a1f12; }
+#toast.error   { background: var(--a-danger);  color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ─── TAB BAR ─────────────────────────────────────────────── -->
+<div id="tab-bar">
+  <span class="tab-logo" id="secret-logo" onclick="secretClick()" style="cursor:default;user-select:none">✦ Vitrine da Thay</span>
+  <button class="tab-btn active" id="tab-btn-vitrine" onclick="switchTab('vitrine',this)">🛍 Vitrine</button>
+  <button class="tab-btn" id="tab-btn-admin" style="display:none" onclick="switchTab('admin',this)">⚙️ Admin</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PANEL: VITRINE
+══════════════════════════════════════════════════════════ -->
+<div id="panel-vitrine" class="tab-panel active">
+
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Achadinhos selecionados</div>
+    <h1>Os melhores preços,<br><em>encontrados pra você</em></h1>
+    <p>Shopee, Mercado Livre, Amazon e AliExpress — curadoria diária de ofertas que valem a pena.</p>
+    <div class="platforms-row">
+      <span class="plat-pill shopee">🟠 Shopee</span>
+      <span class="plat-pill ml">🟡 Mercado Livre</span>
+      <span class="plat-pill amazon">📦 Amazon</span>
+      <span class="plat-pill ali">🔴 AliExpress</span>
+    </div>
+  </div>
+
+  <nav class="v-nav">
+    <div class="v-nav-inner">
+      <button class="v-nav-btn active" onclick="vFilter('todos',this)">Todos</button>
+      <button class="v-nav-btn" onclick="vFilter('tech',this)">📱 Tech</button>
+      <button class="v-nav-btn" onclick="vFilter('moda',this)">👗 Moda</button>
+      <button class="v-nav-btn" onclick="vFilter('casa',this)">🏠 Casa</button>
+      <button class="v-nav-btn" onclick="vFilter('beleza',this)">💄 Beleza</button>
+      <button class="v-nav-btn" onclick="vFilter('esporte',this)">🏃 Esporte</button>
+      <button class="v-nav-btn" onclick="vFilter('destaque',this)">⭐ Destaque</button>
+    </div>
+  </nav>
+
+  <div class="v-main">
+    <div id="v-dest-section" style="display:none">
+      <div class="v-section-label"><h2>⭐ Destaques do dia</h2></div>
+      <div class="destaques-row" id="v-dest-grid"></div>
+    </div>
+    <div id="v-all-section">
+      <div class="v-section-label">
+        <h2 id="v-section-title">Todos os produtos</h2>
+        <span id="v-section-count"></span>
+      </div>
+      <div class="product-grid" id="v-grid"></div>
+    </div>
+  </div>
+
+  <footer class="v-footer">
+    <strong>Vitrine da Thay</strong>
+    <p style="margin-top:8px">Curadoria de achadinhos • Shopee • Mercado Livre • Amazon • AliExpress</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PANEL: ADMIN
+══════════════════════════════════════════════════════════ -->
+<div id="panel-admin" class="tab-panel">
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h2>Painel Admin</h2>
+      <p>Acesso restrito à Thaisa</p>
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()">Entrar</button>
+      <p style="margin-top:16px;font-size:12px;color:var(--a-muted)">Senha padrão: <strong style="color:var(--a-accent)">thay2024</strong></p>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTENT -->
+  <div id="admin-screen">
+    <div class="a-body">
+
+      <!-- FORM -->
+      <div class="form-card">
+        <h3 id="form-title">➕ Novo produto</h3>
+        <input type="hidden" id="edit-id">
+
+        <div class="field">
+          <label>Nome *</label>
+          <input type="text" id="f-nome" placeholder="Ex: Fone Bluetooth Q71 Gamer">
+        </div>
+        <div class="field">
+          <label>Plataforma *</label>
+          <select id="f-plataforma" onchange="updatePlatBadge()">
+            <option value="">Selecione</option>
+            <option value="shopee">Shopee</option>
+            <option value="mercadolivre">Mercado Livre</option>
+            <option value="amazon">Amazon</option>
+            <option value="aliexpress">AliExpress</option>
+            <option value="outro">Outro</option>
+          </select>
+          <div id="plat-badge-wrap"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Preço atual (R$) *</label>
+            <input type="number" id="f-preco" placeholder="44.80" step="0.01" min="0">
+          </div>
+          <div class="field">
+            <label>Preço antigo (R$)</label>
+            <input type="number" id="f-preco-old" placeholder="58.80" step="0.01" min="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>Categoria</label>
+          <select id="f-categoria">
+            <option value="tech">📱 Tech & Eletrônicos</option>
+            <option value="moda">👗 Moda & Roupas</option>
+            <option value="casa">🏠 Casa & Decoração</option>
+            <option value="beleza">💄 Beleza & Cuidados</option>
+            <option value="esporte">🏃 Esporte & Fitness</option>
+            <option value="outro">✨ Outros</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Link do produto *</label>
+          <input type="url" id="f-link" placeholder="https://shopee.com.br/...">
+        </div>
+        <div class="field">
+          <label>URL da imagem</label>
+          <input type="url" id="f-imagem" placeholder="https://..." oninput="previewImg(this.value)">
+          <div class="img-preview" id="img-preview"><span>Prévia da imagem</span></div>
+        </div>
+        <div class="field">
+          <label>Descrição curta</label>
+          <textarea id="f-descricao" placeholder="Destaque os pontos principais..."></textarea>
+        </div>
+        <div class="field">
+          <div class="toggle-wrap">
+            <label class="toggle">
+              <input type="checkbox" id="f-destaque">
+              <span class="toggle-slider"></span>
+            </label>
+            <span style="font-size:14px;color:var(--a-text)">⭐ Marcar como destaque</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="salvarProduto()">
+          <span id="btn-save-txt">Publicar produto</span>
+        </button>
+        <button class="btn btn-ghost btn-ghost-full" id="btn-cancel" style="display:none" onclick="resetForm()">Cancelar edição</button>
+      </div>
+
+      <!-- LIST -->
+      <div>
+        <div class="list-card">
+          <div class="list-hdr">
+            <h3>Produtos cadastrados</h3>
+            <span class="count-badge" id="a-count">0 itens</span>
+          </div>
+          <div class="list-filters">
+            <button class="filter-btn active" onclick="aFilter('todos',this)">Todos</button>
+            <button class="filter-btn" onclick="aFilter('tech',this)">📱 Tech</button>
+            <button class="filter-btn" onclick="aFilter('moda',this)">👗 Moda</button>
+            <button class="filter-btn" onclick="aFilter('casa',this)">🏠 Casa</button>
+            <button class="filter-btn" onclick="aFilter('beleza',this)">💄 Beleza</button>
+            <button class="filter-btn" onclick="aFilter('destaque',this)">⭐ Destaque</button>
+            <input type="text" class="a-search" placeholder="Buscar..." oninput="renderAdmin(this.value)">
+          </div>
+          <div id="a-list"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-del">
+  <div class="modal">
+    <h3>Remover produto?</h3>
+    <p>Esta ação não pode ser desfeita.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn" style="background:var(--a-danger);color:#fff" onclick="confirmDelete()">Remover</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ─── SCRIPTS ─────────────────────────────────────────────── -->
+<script>
+/* ══════════════════════════════════════════════════════════════
+   CONFIGURAÇÃO — cole aqui a URL do seu Web App após publicar
+══════════════════════════════════════════════════════════════ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbznJ9W88Smmc42s8Z2ukEmRkMu4C3D1ZDfzjzSjLRKd7hEQ08NffoXSMXin-5U9dKt5/exec';
+const PASS    = 'thay2024';
+
+/* ── Estado global ── */
+let produtos = [];
+
+/* ── API helpers ── */
+async function apiFetch() {
+  const res = await fetch(API_URL);
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data.produtos || [];
+}
+
+async function apiPost(body) {
+  const payload = JSON.stringify({ senha: PASS, ...body });
+  // Tenta fetch normal primeiro
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: payload,
+      redirect: 'follow'
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    return data;
+  } catch (e) {
+    // Se for erro de rede/CORS (TypeError), usa no-cors como fallback
+    if (e instanceof TypeError) {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: payload,
+        mode: 'no-cors'
+      });
+      // Aguarda o Apps Script processar
+      await new Promise(r => setTimeout(r, 1500));
+      return { ok: true };
+    }
+    throw e;
+  }
+}
+
+/* ── Carrega produtos do Sheets ── */
+async function loadProdutos(showSpinner = true) {
+  if (showSpinner) setLoading(true);
+  try {
+    produtos = await apiFetch();
+  } catch(e) {
+    showToast('Erro ao carregar produtos: ' + e.message, 'error');
+    produtos = [];
+  } finally {
+    if (showSpinner) setLoading(false);
+  }
+}
+
+function setLoading(on) {
+  // vitrine
+  if (on) {
+    document.getElementById('v-grid').innerHTML =
+      `<div class="v-empty" style="grid-column:1/-1"><div class="v-empty-icon" style="animation:spin 1s linear infinite;display:inline-block">⏳</div><p>Carregando produtos...</p></div>`;
+  }
+}
+
+/* ══ VITRINE ══ */
+let vCat = 'todos';
+const platIcons = { shopee:'🟠', mercadolivre:'🟡', amazon:'📦', aliexpress:'🔴', outro:'🔗' };
+const platNames = { shopee:'Shopee', mercadolivre:'Mercado Livre', amazon:'Amazon', aliexpress:'AliExpress', outro:'Ver oferta' };
+
+function vFilter(cat, btn) {
+  vCat = cat;
+  document.querySelectorAll('.v-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderVitrine();
+}
+
+function renderVitrine() {
+  let list = [...produtos];
+  if (vCat === 'destaque') list = list.filter(p => p.destaque);
+  else if (vCat !== 'todos') list = list.filter(p => p.categoria === vCat);
+
+  const destaques = produtos.filter(p => p.destaque);
+  const destSec = document.getElementById('v-dest-section');
+
+  if (vCat === 'todos' && destaques.length) {
+    destSec.style.display = 'block';
+    document.getElementById('v-dest-grid').innerHTML = destaques.map(p => vCard(p, true)).join('');
+    list = list.filter(p => !p.destaque);
+    document.getElementById('v-section-title').textContent = 'Mais produtos';
+  } else {
+    destSec.style.display = 'none';
+    const labels = { todos:'Todos os produtos', tech:'📱 Tech', moda:'👗 Moda', casa:'🏠 Casa', beleza:'💄 Beleza', esporte:'🏃 Esporte', destaque:'⭐ Destaques' };
+    document.getElementById('v-section-title').textContent = labels[vCat] || 'Produtos';
+  }
+
+  document.getElementById('v-section-count').textContent = list.length ? `${list.length} produto${list.length!==1?'s':''}` : '';
+  const grid = document.getElementById('v-grid');
+
+  if (!list.length && vCat === 'todos' && destaques.length) {
+    grid.innerHTML = ''; document.getElementById('v-all-section').style.display = 'none'; return;
+  }
+  document.getElementById('v-all-section').style.display = 'block';
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="v-empty"><div class="v-empty-icon">🛍</div><h3>Nenhum produto aqui</h3><p>Volte em breve!</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => vCard(p, false)).join('');
+}
+
+function vCard(p, isD) {
+  const desc = p.precoOld && p.preco < p.precoOld ? Math.round((1 - p.preco/p.precoOld)*100) : 0;
+  const imgEl = p.imagem
+    ? `<img class="card-img" src="${p.imagem}" alt="${escHtml(p.nome)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="card-img-placeholder" style="display:none">🛍</div>`
+    : `<div class="card-img-placeholder">🛍</div>`;
+  const tag = isD ? `<div class="destaque-tag">⭐ Destaque</div>` : '';
+  const oldP = p.precoOld ? `<span class="card-price-old">R$ ${fmt(p.precoOld)}</span>` : '';
+  const badge = desc >= 5 ? `<span class="card-discount">-${desc}%</span>` : '';
+  const descT = p.descricao ? `<p style="font-size:12px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escHtml(p.descricao)}</p>` : '';
+  return `<a href="${escHtml(p.link)}" target="_blank" rel="noopener" class="card${isD?' card-destaque':''}">
+    <div class="card-img-wrap">${imgEl}${tag}</div>
+    <div class="card-body">
+      <p class="card-name">${escHtml(p.nome)}</p>
+      <div class="card-prices"><span class="card-price">R$ ${fmt(p.preco)}</span>${oldP}${badge}</div>
+      ${descT}
+    </div>
+    <div class="card-footer">
+      <span class="card-plat ${p.plataforma}">${platIcons[p.plataforma]||'🔗'} ${platNames[p.plataforma]||'Ver'}</span>
+      <span class="card-cta">Ver oferta →</span>
+    </div>
+  </a>`;
+}
+
+/* ══ ADMIN AUTH ══ */
+function doLogin() {
+  if (document.getElementById('login-pass').value === PASS) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'block';
+    loadProdutos().then(() => renderAdmin());
+  } else { showToast('Senha incorreta', 'error'); }
+}
+document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+/* ══ ADMIN CRUD ══ */
+let aCat = 'todos', deleteId = null;
+
+function aFilter(cat, btn) {
+  aCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAdmin();
+}
+
+function renderAdmin(search = '') {
+  let list = [...produtos];
+  if (aCat === 'destaque') list = list.filter(p => p.destaque);
+  else if (aCat !== 'todos') list = list.filter(p => p.categoria === aCat);
+  if (search) {
+    const q = search.toLowerCase();
+    list = list.filter(p => p.nome.toLowerCase().includes(q) || p.plataforma.toLowerCase().includes(q));
+  }
+  document.getElementById('a-count').textContent = `${list.length} iten${list.length!==1?'s':''}`;
+  const el = document.getElementById('a-list');
+  if (!list.length) {
+    el.innerHTML = `<div class="a-empty"><div style="font-size:36px">🛍</div><p>Nenhum produto encontrado</p></div>`;
+    return;
+  }
+  const pbClasses = { shopee:'pb-shopee', mercadolivre:'pb-mercadolivre', amazon:'pb-amazon', aliexpress:'pb-aliexpress', outro:'pb-outro' };
+  el.innerHTML = list.map(p => {
+    const thumb = p.imagem
+      ? `<img class="prod-thumb" src="${p.imagem}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="prod-thumb-ph" style="display:none">🛍</div>`
+      : `<div class="prod-thumb-ph">🛍</div>`;
+    const oldP = p.precoOld ? `<span class="prod-price-old">R$ ${fmt(p.precoOld)}</span>` : '';
+    const star = p.destaque ? '⭐ ' : '';
+    return `<div class="prod-item">
+      <div>${thumb}</div>
+      <div>
+        <div class="prod-name">${star}${escHtml(p.nome)}</div>
+        <div class="prod-prices"><span class="prod-price">R$ ${fmt(p.preco)}</span>${oldP}</div>
+        <span class="plat-badge ${pbClasses[p.plataforma]||'pb-outro'}">${platIcons[p.plataforma]||'🔗'} ${platNames[p.plataforma]||'Outro'}</span>
+      </div>
+      <div class="prod-actions">
+        <button class="btn btn-edit" data-id="${p.id}" data-action="edit">✏️ Editar</button>
+        <button class="btn btn-danger" data-id="${p.id}" data-action="delete">🗑 Remover</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Event delegation — evita problemas com IDs especiais no onclick
+  document.getElementById('a-list').onclick = function(e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    if (btn.dataset.action === 'edit') editarProduto(id);
+    if (btn.dataset.action === 'delete') pedirDelete(id);
+  };
+}
+
+async function salvarProduto() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const plataforma = document.getElementById('f-plataforma').value;
+  const preco = parseFloat(document.getElementById('f-preco').value);
+  const link = document.getElementById('f-link').value.trim();
+  if (!nome || !plataforma || !preco || !link) { showToast('Preencha os campos obrigatórios (*)', 'error'); return; }
+
+  const id = document.getElementById('edit-id').value;
+  const prod = {
+    id: id || Date.now().toString(),
+    nome, plataforma, preco,
+    precoOld: parseFloat(document.getElementById('f-preco-old').value) || '',
+    categoria: document.getElementById('f-categoria').value,
+    link,
+    imagem: document.getElementById('f-imagem').value.trim(),
+    descricao: document.getElementById('f-descricao').value.trim(),
+    destaque: document.getElementById('f-destaque').checked
+  };
+
+  setBtnSaving(true);
+  try {
+    await apiPost({ acao: id ? 'update' : 'create', produto: prod });
+    showToast(id ? 'Produto atualizado!' : 'Produto publicado!');
+    await loadProdutos(false);
+    resetForm();
+    renderAdmin();
+    renderVitrine();
+  } catch(e) {
+    showToast('Erro: ' + e.message, 'error');
+  } finally {
+    setBtnSaving(false);
+  }
+}
+
+function setBtnSaving(on) {
+  document.getElementById('btn-save-txt').textContent = on ? 'Salvando...' : (document.getElementById('edit-id').value ? 'Salvar alterações' : 'Publicar produto');
+}
+
+function editarProduto(id) {
+  // Compara como string para evitar erro de tipo (number vs string) vindo da API
+  const p = produtos.find(x => String(x.id) === String(id));
+  if (!p) { showToast('Produto não encontrado (id: ' + id + ')', 'error'); return; }
+  document.getElementById('edit-id').value = p.id;
+  document.getElementById('f-nome').value = p.nome;
+  document.getElementById('f-plataforma').value = p.plataforma;
+  document.getElementById('f-preco').value = p.preco;
+  document.getElementById('f-preco-old').value = p.precoOld || '';
+  document.getElementById('f-categoria').value = p.categoria || 'tech';
+  document.getElementById('f-link').value = p.link;
+  document.getElementById('f-imagem').value = p.imagem || '';
+  document.getElementById('f-descricao').value = p.descricao || '';
+  document.getElementById('f-destaque').checked = !!p.destaque;
+  document.getElementById('form-title').textContent = '✏️ Editando produto';
+  document.getElementById('btn-save-txt').textContent = 'Salvar alterações';
+  document.getElementById('btn-cancel').style.display = 'block';
+  previewImg(p.imagem); updatePlatBadge();
+  document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetForm() {
+  ['f-nome','f-preco','f-preco-old','f-link','f-imagem','f-descricao','edit-id'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-plataforma').value = '';
+  document.getElementById('f-categoria').value = 'tech';
+  document.getElementById('f-destaque').checked = false;
+  document.getElementById('plat-badge-wrap').innerHTML = '';
+  document.getElementById('img-preview').innerHTML = '<span>Prévia da imagem</span>';
+  document.getElementById('form-title').textContent = '➕ Novo produto';
+  document.getElementById('btn-save-txt').textContent = 'Publicar produto';
+  document.getElementById('btn-cancel').style.display = 'none';
+}
+
+function pedirDelete(id) {
+  deleteId = id;
+  document.getElementById('modal-del').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-del').classList.remove('open'); deleteId = null; }
+async function confirmDelete() {
+  if (!deleteId) return;
+  const btn = document.querySelector('#modal-del .btn[style]');
+  if (btn) { btn.textContent = 'Removendo...'; btn.disabled = true; }
+  try {
+    // Envia o ID como número se for numérico (Google Sheets armazena como número)
+    const idToSend = (!isNaN(deleteId) && deleteId !== '') ? Number(deleteId) : deleteId;
+    await apiPost({ acao: 'delete', id: idToSend });
+    showToast('Produto removido!');
+    await loadProdutos(false);
+    renderAdmin();
+    renderVitrine();
+  } catch(e) {
+    showToast('Erro ao remover: ' + e.message, 'error');
+    console.error('confirmDelete error:', e);
+  } finally {
+    if (btn) { btn.textContent = 'Remover'; btn.disabled = false; }
+    closeModal();
+  }
+}
+
+function previewImg(url) {
+  const el = document.getElementById('img-preview');
+  el.innerHTML = url ? `<img src="${url}" onerror="this.parentElement.innerHTML='<span>Imagem não encontrada</span>'">` : '<span>Prévia da imagem</span>';
+}
+
+const platBadgeCls = { shopee:'pb-shopee', mercadolivre:'pb-mercadolivre', amazon:'pb-amazon', aliexpress:'pb-aliexpress', outro:'pb-outro' };
+const platBadgeLabels = { shopee:'🟠 Shopee', mercadolivre:'🟡 Mercado Livre', amazon:'📦 Amazon', aliexpress:'🔴 AliExpress', outro:'🔗 Outro' };
+function updatePlatBadge() {
+  const v = document.getElementById('f-plataforma').value;
+  document.getElementById('plat-badge-wrap').innerHTML = v ? `<span class="plat-badge ${platBadgeCls[v]||'pb-outro'}">${platBadgeLabels[v]||v}</span>` : '';
+}
+
+/* ── UTILS ── */
+function fmt(n) { return n.toFixed(2).replace('.',','); }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `show ${type}`;
+  setTimeout(() => t.className = '', 3000);
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ── SECRET ADMIN ACCESS ── */
+let _secretClicks = 0, _secretTimer = null;
+function secretClick() {
+  _secretClicks++;
+  clearTimeout(_secretTimer);
+  if (_secretClicks >= 5) {
+    _secretClicks = 0;
+    const adminBtn = document.getElementById('tab-btn-admin');
+    adminBtn.style.display = 'inline-flex';
+    switchTab('admin', adminBtn);
+  } else {
+    _secretTimer = setTimeout(() => { _secretClicks = 0; }, 1200);
+  }
+}
+
+/* ── TAB ── */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'vitrine') {
+    document.getElementById('tab-btn-admin').style.display = 'none';
+    renderVitrine();
+  }
+}
+
+/* ── INIT ── */
+loadProdutos().then(() => renderVitrine());
+</script>
+</body>
+</html>
